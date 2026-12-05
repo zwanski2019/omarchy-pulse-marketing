@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141a1b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src 'none'">
+  <meta name="description" content="Privacy notes for the Omarchy Pulse public website and the current local-first product design.">
+  <title>Privacy — Omarchy Pulse</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='%231c2526' stroke='%2382bdb2'/%3E%3Cpath d='M4 17h6l3-7 4 13 3-8 2 2h6' fill='none' stroke='%2382bdb2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="./" aria-label="Omarchy Pulse home">
+      <span class="brand-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M2 13h4.5l2.5-7 3.5 12 2.5-7.5 1.8 2.5H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Omarchy Pulse</span>
+    </a>
+    <nav class="header-actions" aria-label="Main navigation">
+      <div class="nav-links">
+        <a href="./#capabilities">Product</a>
+        <a href="docs.html">Docs</a>
+        <a href="install.html">Install</a>
+        <a href="security.html">Security</a>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">Light theme</button>
+    </nav>
+  </header>
+
+  <main class="shell doc-main" id="main">
+    <div class="doc-crumbs"><a href="./">Overview</a><span aria-hidden="true">/</span><span>Privacy</span></div>
+    <header class="doc-hero">
+      <p class="doc-kicker">Privacy notes</p>
+      <h1>Know what this site can—and cannot—see.</h1>
+      <p>This page describes the public website separately from the local application. They have different capabilities and data boundaries.</p>
+    </header>
+
+    <div class="doc-layout">
+      <nav class="doc-rail" aria-label="Documentation">
+        <a href="docs.html">Overview</a>
+        <a href="install.html">Installation</a>
+        <a href="security.html">Security model</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+      </nav>
+
+      <article class="doc-article">
+        <section class="doc-section">
+          <p class="doc-label">This static website</p>
+          <h2>No device or browser inspection</h2>
+          <ul>
+            <li>No analytics, tracking scripts, external fonts, forms, or application API calls are included.</li>
+            <li>The theme control changes the page appearance without saving a browser profile or sending a request.</li>
+            <li>Visiting the site does not grant access to browser settings, policy, tabs, or the host computer.</li>
+          </ul>
+          <p>The site is hosted by GitHub Pages; GitHub's hosting infrastructure may process ordinary web requests under its own policies.</p>
+        </section>
+
+        <section class="doc-section">
+          <p class="doc-label">The local application</p>
+          <h2>Product policy is separate from this page</h2>
+          <p>Pulse is designed to run on the workstation it observes, with remote access configured separately. The app, Rust CLI, and browser extension are not part of this public website and are not currently offered as public downloads.</p>
+          <p>Before any public release, the product privacy documentation will describe actual data flows and supported integrations—not future intentions as if they were shipped behavior.</p>
+        </section>
+      </article>
+
+      <aside class="doc-aside">
+        <p class="doc-aside-label">Scope</p>
+        <p>This page covers the static marketing site. It is not a legal privacy notice for the product runtime or for GitHub Pages.</p>
+        <p><a href="security.html">Review the security boundaries</a></p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer shell">
+    <p class="footer-note">Omarchy Pulse is independent and is not affiliated with or endorsed by Omacom Foundation.</p>
+    <nav aria-label="Footer navigation">
+      <a href="docs.html">Docs</a><a href="install.html">Install</a><a href="security.html">Security</a>
+      <a href="https://github.com/zwanski2019/omarchy-pulse-marketing">Website source</a>
+    </nav>
+  </footer>
+</body>
+</html>

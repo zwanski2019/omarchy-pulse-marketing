@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141a1b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src 'none'">
+  <meta name="description" content="How Omarchy Pulse separates local system checks, browser access, and install authorization.">
+  <title>Security model — Omarchy Pulse</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='%231c2526' stroke='%2382bdb2'/%3E%3Cpath d='M4 17h6l3-7 4 13 3-8 2 2h6' fill='none' stroke='%2382bdb2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="./" aria-label="Omarchy Pulse home">
+      <span class="brand-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M2 13h4.5l2.5-7 3.5 12 2.5-7.5 1.8 2.5H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Omarchy Pulse</span>
+    </a>
+    <nav class="header-actions" aria-label="Main navigation">
+      <div class="nav-links">
+        <a href="./#capabilities">Product</a>
+        <a href="docs.html">Docs</a>
+        <a href="install.html">Install</a>
+        <a href="security.html" aria-current="page">Security</a>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">Light theme</button>
+    </nav>
+  </header>
+
+  <main class="shell doc-main" id="main">
+    <div class="doc-crumbs"><a href="./">Overview</a><span aria-hidden="true">/</span><span>Security</span></div>
+    <header class="doc-hero">
+      <p class="doc-kicker">Permission boundaries · design status</p>
+      <h1>A website is not an installer.</h1>
+      <p>Opening a page does not grant access to browser policy, local files, or operating-system installation. Pulse keeps those capabilities in separate, explicit tools.</p>
+    </header>
+
+    <div class="doc-layout">
+      <nav class="doc-rail" aria-label="Documentation">
+        <a href="docs.html">Overview</a>
+        <a href="install.html">Installation</a>
+        <a href="security.html" aria-current="page">Security model</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+
+      <article class="doc-article">
+        <section class="doc-section">
+          <p class="doc-label">Website · available</p>
+          <h2>No device access from this site</h2>
+          <ul>
+            <li>The site requests no browser permissions and makes no connection to a Pulse instance.</li>
+            <li>It cannot inspect browser policy, read local files, install an extension, or change system settings.</li>
+            <li>The public repository contains only website files and documentation.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section">
+          <p class="doc-label">Local CLI · planned, not shipped</p>
+          <h2>Machine checks stay read-only</h2>
+          <p>The proposed CLI will inspect supported local hardware, dependencies, local AI runtimes, and browser-managed policy files where the operating system exposes them. It will not read browser cookies, history, or profile databases.</p>
+          <p>Policy discovery is platform-specific and may be unavailable without administrative access. Missing access must be reported as unavailable—not worked around.</p>
+        </section>
+
+        <section class="doc-section">
+          <p class="doc-label">Browser extension · planned, not shipped</p>
+          <h2>Only the active tab after a user action</h2>
+          <p>The proposed extension will request access only when a user invokes it for the current tab. An extension cannot use that permission to read enterprise browser policy files; those belong to the local CLI boundary.</p>
+          <p>It will not request access to every website, browser history, or saved credentials as a shortcut.</p>
+        </section>
+
+        <section class="doc-section">
+          <p class="doc-label">Install actions · planned, not shipped</p>
+          <h2>One confirmation for one exact plan</h2>
+          <p>The installer must list the precise files, packages, services, and permission changes first. A single confirmation applies only to that displayed plan; changes outside it require a new plan and confirmation.</p>
+        </section>
+      </article>
+
+      <aside class="doc-aside">
+        <p class="doc-aside-label">Status key</p>
+        <p><strong>Available</strong> means present in the published site or current local project.</p>
+        <p><strong>Planned</strong> means a design requirement, not a feature visitors can use today.</p>
+        <p><a href="privacy.html">Read the website privacy notes</a></p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer shell">
+    <p class="footer-note">Least privilege by default. No automatic scanning or installation from the browser.</p>
+    <nav aria-label="Footer navigation">
+      <a href="docs.html">Docs</a><a href="install.html">Install</a><a href="privacy.html">Privacy</a>
+      <a href="https://github.com/zwanski2019/omarchy-pulse-marketing">Website source</a>
+    </nav>
+  </footer>
+</body>
+</html>

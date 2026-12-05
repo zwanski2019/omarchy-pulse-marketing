@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zwanski2019.github.io/omarchy-pulse-marketing/sitemap.xml

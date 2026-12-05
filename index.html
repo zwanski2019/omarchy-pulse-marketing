@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141a1b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src 'none'">
   <meta name="description" content="Omarchy Pulse brings Linux hardware, services, and local AI status into one workstation console. Local by default, with no cloud control plane.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Omarchy Pulse — a clearer view of your Linux workstation">
   <meta property="og:description" content="Hardware, services, and local AI status in one on-device console.">
   <title>Omarchy Pulse — a clearer view of your Linux workstation</title>
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='%231c2526' stroke='%2382bdb2'/%3E%3Cpath d='M4 17h6l3-7 4 13 3-8 2 2h6' fill='none' stroke='%2382bdb2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="site.css">
   <style>
     :root {
       color-scheme: dark;
@@ -535,13 +538,18 @@
       .site-header {
         min-height: 68px;
         gap: 0.75rem;
+        align-items: flex-start;
+        padding-block: 0.75rem;
       }
 
       .nav-links {
-        display: none;
+        display: flex;
+        gap: 0.65rem;
       }
 
       .header-actions {
+        width: 100%;
+        justify-content: space-between;
         gap: 0.65rem;
       }
 
@@ -614,8 +622,10 @@
     </a>
     <nav class="header-actions" aria-label="Main navigation">
       <div class="nav-links">
-        <a href="#capabilities">Capabilities</a>
-        <a href="#privacy">Local by default</a>
+        <a href="#capabilities">Product</a>
+        <a href="docs.html">Docs</a>
+        <a href="install.html">Install</a>
+        <a href="security.html">Security</a>
       </div>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">Light theme</button>
     </nav>
@@ -630,10 +640,10 @@
           Pulse brings hardware telemetry, containers, network listeners, and local model status into one on-device console. Your telemetry stays on your machine by default.
         </p>
         <div class="hero-actions">
-          <a class="button button-primary" href="https://github.com/zwanski2019/omarchy-pulse-marketing">View the site source</a>
-          <a class="text-link" href="#capabilities">Explore what Pulse observes</a>
+          <a class="button button-primary" href="docs.html">Explore the product</a>
+          <a class="text-link" href="install.html">Check install availability</a>
         </div>
-        <p class="status-line">Linux-first. Local by default. Early development.</p>
+        <p class="status-line">Linux-first. Local by default. No public app installer yet.</p>
       </div>
 
       <figure class="system-map" aria-labelledby="map-title map-caption">
@@ -724,35 +734,37 @@
       </div>
     </section>
 
+    <section class="availability-note" aria-labelledby="availability-title">
+      <div>
+        <p class="section-note">A clear release boundary</p>
+        <h2 id="availability-title">The site is public. The app is still private.</h2>
+      </div>
+      <p>The dashboard, Rust setup tool, and browser extension are not public downloads. This page does not scan your device or request browser access.</p>
+      <a class="text-link" href="install.html">Read the install status</a>
+    </section>
+
     <section class="closing" aria-labelledby="closing-title">
       <div>
         <p class="section-note">A clearer operating picture for Linux</p>
         <h2 id="closing-title">Built for people who run their own systems.</h2>
-        <p>Omarchy Pulse is an independent project. Follow its development and inspect this marketing page’s source on GitHub.</p>
+        <p>Omarchy Pulse is an independent project. Read the product notes, review the security boundaries, or inspect this website’s source.</p>
       </div>
-      <a class="button" href="https://github.com/zwanski2019/omarchy-pulse-marketing">Visit GitHub</a>
+      <a class="button" href="docs.html">Read the docs</a>
     </section>
   </main>
 
   <footer class="site-footer shell">
     <p class="footer-note">Omarchy Pulse is an independent project and is not affiliated with or endorsed by Omacom Foundation. This page uses no analytics or third-party scripts.</p>
     <nav aria-label="Footer navigation">
+      <a href="docs.html">Docs</a>
+      <a href="install.html">Install status</a>
+      <a href="security.html">Security</a>
+      <a href="privacy.html">Privacy</a>
       <a href="https://github.com/zwanski2019/omarchy-pulse-marketing">Website source</a>
       <a href="#top">Back to top</a>
     </nav>
   </footer>
 
-  <script>
-    const root = document.documentElement;
-    const themeButton = document.getElementById('theme-toggle');
-    themeButton.addEventListener('click', () => {
-      const light = root.dataset.theme !== 'light';
-      root.dataset.theme = light ? 'light' : 'dark';
-      themeButton.setAttribute('aria-pressed', String(light));
-      themeButton.setAttribute('aria-label', `Switch to ${light ? 'dark' : 'light'} theme`);
-      themeButton.textContent = `${light ? 'Dark' : 'Light'} theme`;
-      document.querySelector('meta[name="theme-color"]').content = light ? '#eef2ed' : '#141a1b';
-    });
-  </script>
+  <script src="site.js" defer></script>
 </body>
 </html>

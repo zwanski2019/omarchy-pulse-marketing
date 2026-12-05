@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141a1b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src 'none'">
+  <meta name="description" content="Product notes for Omarchy Pulse: local telemetry, model status, services, and observed versus inferred relationships.">
+  <title>Product docs — Omarchy Pulse</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='%231c2526' stroke='%2382bdb2'/%3E%3Cpath d='M4 17h6l3-7 4 13 3-8 2 2h6' fill='none' stroke='%2382bdb2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="./" aria-label="Omarchy Pulse home">
+      <span class="brand-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M2 13h4.5l2.5-7 3.5 12 2.5-7.5 1.8 2.5H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Omarchy Pulse</span>
+    </a>
+    <nav class="header-actions" aria-label="Main navigation">
+      <div class="nav-links">
+        <a href="./#capabilities">Product</a>
+        <a href="docs.html" aria-current="page">Docs</a>
+        <a href="install.html">Install</a>
+        <a href="security.html">Security</a>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">Light theme</button>
+    </nav>
+  </header>
+
+  <main class="shell doc-main" id="main">
+    <div class="doc-crumbs"><a href="./">Overview</a><span aria-hidden="true">/</span><span>Product docs</span></div>
+    <header class="doc-hero">
+      <p class="doc-kicker">Product guide · early development</p>
+      <h1>One workstation, with its relationships in view.</h1>
+      <p>Pulse brings machine health, local AI status, and service exposure into one local console. This guide separates what the dashboard is designed to observe from what it infers.</p>
+    </header>
+
+    <div class="doc-layout">
+      <nav class="doc-rail" aria-label="Documentation">
+        <a href="docs.html" aria-current="page">Overview</a>
+        <a href="install.html">Installation</a>
+        <a href="security.html">Security model</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+
+      <article class="doc-article">
+        <section class="doc-section" id="observations">
+          <p class="doc-label">Current product scope</p>
+          <h2>What Pulse brings together</h2>
+          <ul>
+            <li>Hardware and power signals available from supported Linux tools and devices.</li>
+            <li>Container, process, and listening-socket information exposed by the local machine.</li>
+            <li>Ollama model inventory and runtime-reported memory, without treating GPU presence as proof of GPU inference.</li>
+            <li>History and diagnostics for reviewing changes over time.</li>
+          </ul>
+          <p>Unavailable tools or unsupported hardware should be shown as unavailable, not replaced with sample values.</p>
+        </section>
+
+        <section class="doc-section" id="relationships">
+          <p class="doc-label">Reading the topology</p>
+          <h2>Observed is not the same as inferred</h2>
+          <p>An observed relationship comes from a local system source. An inferred relationship is a hypothesis drawn from available evidence. The interface should keep those categories visually distinct so a useful explanation never looks like a direct measurement.</p>
+          <div class="notice">
+            <strong>Early development</strong>
+            <p>Feature availability depends on the machine, permissions, and installed tools. The public website is not a live view of any visitor's workstation.</p>
+          </div>
+        </section>
+
+        <section class="doc-section" id="remote">
+          <p class="doc-label">Connection model</p>
+          <h2>Local first; remote access is separate</h2>
+          <p>The current installation guide configures a local user service. Remote access is an explicit operator choice and is not required for the local console.</p>
+          <p>Pulse is not a cloud control plane, and this static website does not connect to a Pulse installation.</p>
+        </section>
+      </article>
+
+      <aside class="doc-aside">
+        <p class="doc-aside-label">Availability</p>
+        <p>The website is public. The app source, Rust CLI, and browser extension are not public downloads.</p>
+        <p><a href="install.html">Read the current install status</a></p>
+      </aside>
+    </div>
+
+    <div class="doc-end">
+      <a class="button button-primary" href="security.html">Read the security model</a>
+      <a class="text-link" href="privacy.html">How this website handles privacy</a>
+    </div>
+  </main>
+
+  <footer class="site-footer shell">
+    <p class="footer-note">Independent project; not affiliated with or endorsed by Omacom Foundation.</p>
+    <nav aria-label="Footer navigation">
+      <a href="install.html">Install</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a>
+      <a href="https://github.com/zwanski2019/omarchy-pulse-marketing">Website source</a>
+    </nav>
+  </footer>
+</body>
+</html>
